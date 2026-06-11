@@ -1,0 +1,13 @@
+services:
+  pm-pilot:
+    build: .
+    ports:
+      - "8601:8601"
+    environment:
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      QWEN_MODEL: ${QWEN_MODEL:-qwen-plus}
+      QWEN_BASE_URL: ${QWEN_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      REQEVAL_TARGET_MODEL: ${REQEVAL_TARGET_MODEL:-ReqEval-Qwen}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

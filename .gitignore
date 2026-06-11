@@ -1,0 +1,43 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Runtime data
+*.log
+uvicorn_*.log
+data/app.db
+data/app.db-*
+data/*.db
+data/*.db-*
+data/*.db.*
+data/*.bak*
+data/javaee_import_check.json
+data/exports/
+
+# Local reports and generated artifacts
+tmp/
+dist/
+build/
+*.zip
+platform_upgrade_check.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

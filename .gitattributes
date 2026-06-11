@@ -1,0 +1,13 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.svg text eol=lf
+*.db binary
+*.sqlite binary
+*.zip binary
+*.pdf binary
+*.docx binary
+*.pptx binary

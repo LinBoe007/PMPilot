@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PMPilot</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/assets/styles.css?v=20260610hci2" />
+  </head>
+  <body>
+    <div class="app-shell app-frame">
+      <header class="topbar command-bar app-header">
+        <div class="brand command-brand">
+          <div class="brand-mark">PM</div>
+          <div>
+            <div class="brand-title">PMPilot</div>
+            <div class="brand-sub">项目经理智能副驾</div>
+          </div>
+        </div>
+
+        <div id="projectCommandMount" class="command-project"></div>
+
+        <div class="command-actions">
+          <button id="inputDrawerToggle" class="secondary-light-btn" type="button">需求输入</button>
+          <button id="analyzeBtn" class="primary-light-btn" type="button">开始分析</button>
+          <button id="downloadMdBtn" class="ghost-light-btn" type="button" disabled>导出报告</button>
+        </div>
+
+        <div id="healthRing" class="health-ring" style="--score: 0">
+          <b id="mHealth">-</b>
+          <span id="mHealthLabel">待分析</span>
+        </div>
+      </header>
+
+      <div id="drawerScrim" class="drawer-scrim"></div>
+
+      <aside id="inputDrawer" class="input-drawer">
+        <section class="drawer-card">
+          <div class="drawer-head">
+            <div>
+              <h2>需求文档</h2>
+              <p>粘贴 PRD、导入文本或载入示例后开始分析。</p>
+            </div>
+            <button id="inputDrawerClose" class="icon-text-btn" type="button">收起</button>
+          </div>
+          <textarea id="prdInput" spellcheck="false" placeholder="粘贴 PRD，或载入示例文档"></textarea>
+          <div class="control-row">
+            <button id="loadSampleBtn" class="secondary-btn" type="button">载入示例</button>
+            <label class="file-btn">
+              导入文本
+              <input id="fileInput" type="file" accept=".txt,.md" />
+            </label>
+          </div>
+        </section>
+      </aside>
+
+      <div class="workspace-frame">
+        <aside id="sideNavMount" class="side-nav"></aside>
+
+        <main class="main content-shell">
+          <section class="page-title">
+            <div>
+              <span id="pageBadge">项目控制</span>
+              <h1 id="pageTitle">总览</h1>
+              <p id="pageSubtitle">聚合项目健康度、关键行动、范围风险和下一步管理动作。</p>
+            </div>
+            <p id="pageHint">初始化模拟数据后，可使用 100 条历史案例增强分析。</p>
+          </section>
+
+          <section class="metrics summary-strip">
+            <div class="metric-card">
+              <span>待评审需求</span>
+              <b id="mReview">-</b>
+            </div>
+            <div class="metric-card danger">
+              <span>高风险需求</span>
+              <b id="mHighRisk">-</b>
+            </div>
+            <div class="metric-card warning">
+              <span>范围不清</span>
+              <b id="mScope">-</b>
+            </div>
+            <div class="metric-card">
+              <span>预估工作量</span>
+              <b id="mHours">-</b>
+            </div>
+            <div class="metric-card">
+              <span>测试覆盖</span>
+              <b id="mCoverage">-</b>
+            </div>
+            <div class="metric-card">
+              <span>历史案例</span>
+              <b id="mEvidence">-</b>
+            </div>
+          </section>
+
+          <section class="panel plan-panel">
+            <div class="panel-head">
+              <div>
+                <h2>计划与控制中心</h2>
+                <p>从需求自动形成 WBS、甘特图、变更影响、沟通矩阵和项目文档素材。</p>
+              </div>
+            </div>
+            <div class="plan-layout">
+              <section class="plan-block">
+                <div class="block-title">
+                  <h3>WBS 工作分解</h3>
+                  <span id="wbsCount">0 阶段</span>
+                </div>
+                <div id="wbsPanel" class="wbs-panel empty-state">
+                  <p>分析后生成阶段、负责人、交付物和工作量。</p>
+                </div>
+              </section>
+
+              <section class="plan-block">
+                <div class="block-title">
+                  <h3>甘特图进度</h3>
+                  <span id="ganttWeeks">0 周</span>
+                </div>
+                <div id="ganttPanel" class="gantt-panel empty-state">
+                  <p>分析后显示项目周计划。</p>
+                </div>
+              </section>
+            </div>
+            <div class="control-grid">
+              <section class="plan-block">
+                <div class="block-title">
+                  <h3>变更影响</h3>
+                  <span>返工估算</span>
+                </div>
+                <div id="changeImpactPanel" class="compact-list empty-state">
+                  <p>分析后显示需求变更对任务、测试和风险的影响。</p>
+                </div>
+              </section>
+              <section class="plan-block">
+                <div class="block-title">
+                  <h3>干系人沟通</h3>
+                  <span>期望管理</span>
+                </div>
+                <div id="stakeholderPanel" class="compact-list empty-state">
+                  <p>分析后生成沟通对象、频率和交付物。</p>
+                </div>
+              </section>
+              <section class="plan-block">
+                <div class="block-title">
+                  <h3>文档章节草稿</h3>
+                  <span>报告素材</span>
+                </div>
+                <div id="docSectionsPanel" class="compact-list empty-state">
+                  <p>分析后生成课程报告可用的项目管理章节摘要。</p>
+                </div>
+              </section>
+            </div>
+            <section class="plan-block control-tower-block">
+              <div class="block-title">
+                <h3>EVM 挣值与预算预警</h3>
+                <span>成本估算智能化</span>
+              </div>
+              <div id="controlTowerPanel" class="control-tower empty-state">
+                <p>分析后生成 SPI/CPI、预算超支概率、延期概率和管理动作。</p>
+              </div>
+            </section>
+          </section>
+
+          <section class="pm-grid">
+            <section class="panel queue-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>需求评审队列</h2>
+                  <p>按风险和返工可能性排序。</p>
+                </div>
+              </div>
+              <div id="reviewQueue" class="review-list empty-state">
+                <p>分析完成后显示优先处理的需求。</p>
+              </div>
+              <div class="subhead">需求切片</div>
+              <div id="requirementList" class="requirement-list empty-state">
+                <p>载入 PRD 后显示结构化需求。</p>
+              </div>
+            </section>
+
+            <section class="panel decision-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>PM 决策视图</h2>
+                  <p id="nextAction">等待分析结果</p>
+                </div>
+              </div>
+              <div class="decision-stack">
+                <section class="decision-block">
+                  <div class="block-title">
+                    <h3>任务拆解建议</h3>
+                    <span id="taskCount">0 项</span>
+                  </div>
+                  <div id="roleLoad" class="role-load"></div>
+                  <div id="taskBoard" class="task-board empty-state">
+                    <p>任务会按角色、依赖和工时生成。</p>
+                  </div>
+                </section>
+
+                <section class="decision-block">
+                  <div class="block-title">
+                    <h3>风险矩阵</h3>
+                    <span>概率 × 影响</span>
+                  </div>
+                  <div id="riskMatrix" class="risk-matrix empty-state">
+                    <p>分析完成后显示 3×3 风险热力图。</p>
+                  </div>
+                </section>
+
+                <section class="decision-row">
+                  <div class="decision-block">
+                    <div class="block-title">
+                      <h3>沟通澄清问题</h3>
+                      <span>会议可用</span>
+                    </div>
+                    <div id="questionList" class="question-list empty-state">
+                      <p>这里会生成项目经理可直接提问的问题。</p>
+                    </div>
+                  </div>
+
+                  <div class="decision-block">
+                    <div class="block-title">
+                      <h3>范围控制</h3>
+                      <span>量化改写</span>
+                    </div>
+                    <div id="scopeList" class="scope-list empty-state">
+                      <p>这里会标记范围不清和验收边界。</p>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </section>
+
+            <section class="panel evidence-panel">
+              <div class="panel-head">
+                <div>
+                  <h2>决策证据流</h2>
+                  <p>证据如何影响验收、测试和管理判断。</p>
+                </div>
+              </div>
+              <div id="ragGraph" class="rag-graph empty-state">
+                <p>选择需求后显示证据节点。</p>
+              </div>
+              <div id="auditCompare" class="audit-compare"></div>
+            </section>
+          </section>
+
+          <section class="panel output-panel-wrap">
+            <div class="panel-head">
+              <div>
+                <h2>生成产物</h2>
+                <p>验收标准、测试用例和完整追溯矩阵。</p>
+              </div>
+              <div class="output-tabs">
+                <button class="tab-btn active" data-tab="gwt" type="button">验收标准</button>
+                <button class="tab-btn" data-tab="cases" type="button">测试用例</button>
+                <button class="tab-btn" data-tab="trace" type="button">追溯</button>
+              </div>
+            </div>
+            <div id="outputPanel" class="output-panel empty-state">
+              <p>分析完成后显示所选需求的产物。</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/assets/app.js?v=20260610hci2"></script>
+  </body>
+</html>
